@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डेंटल सेवाएं और डिजिटल स्वास्थ्य</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #ffffff;
+        }
+
+        .document-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* Header Design */
+        .header-section {
+            background: linear-gradient(135deg, #1a365d 0%, #0f766e 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 30px;
+        }
+
+        .logo-space {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            font-size: 10pt;
+            color: #1a365d;
+            font-weight: 600;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .main-title {
+            font-size: 32pt;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle-container {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .guide-text {
+            font-size: 16pt;
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .presenter-text {
+            font-size: 20pt;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #fbbf24;
+        }
+
+        .institution-text {
+            font-size: 14pt;
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        /* Section Styling */
+        .section {
+            margin: 30px 0;
+        }
+
+        .intro-section {
+            padding: 40px;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .intro-content {
+            flex: 2;
+        }
+
+        .intro-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .section-header {
+            color: #0f766e;
+            font-size: 24pt;
+            font-weight: 600;
+            border-left: 6px solid #0f766e;
+            padding-left: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            height: 100%;
+            width: 6px;
+            background: linear-gradient(180deg, #0f766e 0%, #14b8a6 100%);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .intro-text {
+            font-size: 13pt;
+            line-height: 1.8;
+            text-align: justify;
+            color: #374151;
+        }
+
+        .image-placeholder {
+            width: 280px;
+            height: 200px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 3px dashed #0f766e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            color: #6b7280;
+            font-size: 12pt;
+            font-weight: 500;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Technology Cards */
+        .tech-card {
+            margin: 25px 40px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .tech-header {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            padding: 20px;
+            position: relative;
+        }
+
+        .tech-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+        }
+
+        .tech-title {
+            color: white;
+            margin: 0;
+            font-size: 18pt;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-content {
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .tech-text {
+            flex: 2;
+        }
+
+        .tech-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .tech-description h4 {
+            color: #1a365d;
+            font-size: 15pt;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .tech-description p {
+            font-size: 12pt;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .benefits-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #059669;
+        }
+
+        .benefits-box h4 {
+            color: #059669;
+            font-size: 14pt;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .benefits-box ul {
+            font-size: 12pt;
+            line-height: 1.6;
+            margin: 0;
+            padding-left: 25px;
+        }
+
+        .benefits-box li {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .small-image-placeholder {
+            width: 220px;
+            height: 160px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px dashed #9ca3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: #6b7280;
+            font-size: 11pt;
+            text-align: center;
+            padding: 15px;
+            margin: 0 auto;
+        }
+
+        .image-caption {
+            font-size: 10pt;
+            color: #6b7280;
+            margin-top: 10px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 50px 40px;
+            border-radius: 25px;
+            margin: 40px;
+        }
+
+        .benefits-title {
+            text-align: center;
+            color: #1a365d;
+            font-size: 26pt;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 6px solid #059669;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .benefit-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border-radius: 50%;
+            margin-right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18pt;
+        }
+
+        .benefit-title {
+            color: #1a365d;
+            font-size: 16pt;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .benefit-text {
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            margin: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(15,118,110,0.1) 0%, transparent 70%);
+        }
+
+        .stats-title {
+            text-align: center;
+            font-size: 24pt;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px 20px;
+            border-radius: 20px;
+            flex: 1;
+            margin: 0 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 36pt;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 15pt;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .stat-yellow { color: #fbbf24; }
+        .stat-green { color: #34d399; }
+        .stat-blue { color: #60a5fa; }
+
+        /* Future Timeline */
+        .timeline-section {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .timeline-title {
+            color: #0f766e;
+            text-align: center;
+            font-size: 24pt;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            background: linear-gradient(180deg, #0f766e 0%, #14b8a6 100%);
+            height: 100%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .timeline-content-left {
+            flex: 1;
+            text-align: right;
+            padding-right: 40px;
+        }
+
+        .timeline-content-right {
+            flex: 1;
+            padding-left: 40px;
+        }
+
+        .timeline-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 25px;
+            border-radius: 18px;
+            margin-right: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border: 1px solid #93c5fd;
+        }
+
+        .timeline-year {
+            color: #1a365d;
+            margin: 0 0 12px 0;
+            font-size: 16pt;
+            font-weight: 700;
+        }
+
+        .timeline-description {
+            font-size: 12pt;
+            margin: 0;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            background: #0f766e;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #0f766e;
+            z-index: 3;
+        }
+
+        .timeline-image {
+            width: 180px;
+            height: 120px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px dashed #9ca3af;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 10pt;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a365d 0%, #0f766e 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+            .document-container {
+                box-shadow: none;
+                max-width: none;
+            }
+            .tech-card:hover,
+            .benefit-card:hover {
+                transform: none;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .logo-title-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-title {
+                font-size: 24pt;
+            }
+            
+            .intro-section,
+            .tech-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="document-container">
+        
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <div class="logo-title-container">
+                    <div class="logo-space">
+                        डेंटल कॉलेज<br>लोगो
+                    </div>
+                    <h1 class="main-title">विषय:- डेंटल सेवाएं और डिजिटल स्वास्थ्य</h1>
+                </div>
+                
+                <div class="subtitle-container">
+                    <p class="guide-text">मार्गदर्शक: डॉ. [नाम 1], डॉ. [नाम 2], डॉ. [नाम 3]</p>
+                    <p class="presenter-text">प्रस्तुतकर्ता: [आपका नाम]</p>
+                    <p class="institution-text">[संस्थान का नाम] - [कोर्स/वर्ष]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="section intro-section">
+            <div class="intro-content">
+                <h2 class="section-header">परिचय</h2>
+                <p class="intro-text">
+                    आधुनिक युग में डिजिटल प्रौद्योगिकी ने दंत चिकित्सा क्षेत्र में क्रांतिकारी बदलाव लाए हैं। पारंपरिक दंत चिकित्सा पद्धतियों से लेकर अत्याधुनिक डिजिटल समाधानों तक का यह सफर मरीजों के लिए बेहतर उपचार, कम दर्द, और तीव्र परिणामों का आश्वासन देता है। डिजिटल X-रे, 3D इमेजिंग, CAD/CAM तकनीक, और AI-आधारित निदान प्रणालियों ने दंत चिकित्सकों को अधिक सटीकता और दक्षता के साथ कार्य करने की क्षमता प्रदान की है। यह दस्तावेज़ डिजिटल स्वास्थ्य के विभिन्न पहलुओं, इसके लाभों, और भविष्य की संभावनाओं पर विस्तृत चर्चा प्रस्तुत करता है।
+                </p>
+            </div>
+            <div class="intro-image">
+                <div class="image-placeholder">
+                    [डिजिटल डेंटिस्ट्री का मुख्य चित्र]<br>
+                    आधुनिक दंत चिकित्सा उपकरण
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 1: Digital X-Ray -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">1. डिजिटल X-रे सिस्टम (Digital Radiography)</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>डिजिटल X-रे सिस्टम पारंपरिक फिल्म-आधारित रेडियोग्राफी का आधुनिक विकल्प है। यह तकनीक सेंसर का उपयोग करके तुरंत हाई-रिज़ॉल्यूशन इमेज प्रदान करती है। मरीज़ों को 80% कम रेडिएशन एक्सपोज़र होता है और परिणाम तुरंत कंप्यूटर स्क्रीन पर दिखाई देते हैं।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>तुरंत परिणाम प्राप्त करना (2-3 सेकंड में)</li>
+                            <li>80% कम रेडिएशन एक्सपोज़र</li>
+                            <li>बेहतर इमेज क्वालिटी और कंट्रास्ट</li>
+                            <li>डिजिटल स्टोरेज और शेयरिंग की सुविधा</li>
+                            <li>पर्यावरण-अनुकूल (केमिकल प्रोसेसिंग नहीं)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [डिजिटल X-रे मशीन का चित्र]
+                    </div>
+                    <p class="image-caption">डिजिटल X-रे सिस्टम का उदाहरण</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 2: 3D Imaging -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">2. 3D इमेजिंग और CBCT स्कैनिंग</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>Cone Beam Computed Tomography (CBCT) तकनीक मुंह, दांत, जबड़ों और आस-पास की संरचनाओं की त्रिआयामी इमेज प्रदान करती है। इम्प्लांट प्लेसमेंट, रूट कैनाल ट्रीटमेंट, और ऑर्थोडॉन्टिक ट्रीटमेंट प्लानिंग में यह अत्यंत उपयोगी है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>संपूर्ण त्रिआयामी दृश्य प्रदान करना</li>
+                            <li>इम्प्लांट की सटीक प्लानिंग</li>
+                            <li>छुपी हुई समस्याओं का पता लगाना</li>
+                            <li>सर्जरी से पहले वर्चुअल प्लानिंग</li>
+                            <li>न्यूनतम रेडिएशन डोज़</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [CBCT स्कैनर और 3D इमेज का चित्र]
+                    </div>
+                    <p class="image-caption">CBCT स्कैनिंग सिस्टम</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 3: CAD/CAM -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">3. CAD/CAM तकनीक (Computer-Aided Design/Manufacturing)</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>CAD/CAM तकनीक डेंटल रेस्टोरेशन की डिजिटल डिज़ाइन और निर्माण की अनुमति देती है। क्राउन, ब्रिज, इनले, ऑनले और वेनीयर्स को कंप्यूटर पर डिज़ाइन करके सीधे क्लिनिक में निर्मित किया जा सकता है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>सिंगल विज़िट में ट्रीटमेंट पूरा होना</li>
+                            <li>अत्यधिक सटीकता (0.05mm तक)</li>
+                            <li>बेहतर फिटिंग और कम्फर्ट</li>
+                            <li>लंबे समय तक टिकाऊपन</li>
+                            <li>प्राकृतिक दिखावट</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [CAD/CAM मिलिंग मशीन का चित्र]
+                    </div>
+                    <p class="image-caption">CAD/CAM मिलिंग यूनिट</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 4: Intraoral Scanner -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">4. इंट्राओरल स्कैनर (Digital Impressions)</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>इंट्राओरल स्कैनर का उपयोग करके पारंपरिक इम्प्रेशन मैटेरियल के बिना दांतों का सटीक डिजिटल इम्प्रेशन लिया जा सकता है। यह छोटा, पोर्टेबल डिवाइस रियल-टाइम में त्रिआयामी मॉडल बनाता है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>मरीज़ों के लिए अधिक आरामदायक</li>
+                            <li>गैगिंग रिफ्लेक्स की समस्या नहीं</li>
+                            <li>तुरंत परिणाम और वेरिफिकेशन</li>
+                            <li>सटीकता में वृद्धि</li>
+                            <li>रीटेक की सुविधा</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [इंट्राओरल स्कैनर का चित्र]
+                    </div>
+                    <p class="image-caption">इंट्राओरल स्कैनिंग प्रक्रिया</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 5: AI Diagnostics -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">5. AI आधारित निदान प्रणाली</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>आर्टिफिशियल इंटेलिजेंस (AI) और मशीन लर्निंग तकनीकों का उपयोग करके रेडियोग्राफिक इमेजेस का स्वचालित विश्लेषण किया जाता है। यह सिस्टम कैरीज़, पेरियोडॉन्टल डिज़ीज़, और अन्य डेंटल पैथोलॉजीज़ का शीघ्र पता लगा सकता है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>95% तक सटीक निदान</li>
+                            <li>प्रारंभिक अवस्था में रोग का पता लगाना</li>
+                            <li>ह्यूमन एरर में कमी</li>
+                            <li>तीव्र रिपोर्ट जेनेरेशन</li>
+                            <li>निरंतर सीखने की क्षमता</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [AI डायग्नोसिस सिस्टम का चित्र]
+                    </div>
+                    <p class="image-caption">AI आधारित निदान सॉफ्टवेयर</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 6: Laser Dentistry -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">6. लेजर डेंटिस्ट्री</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>डेंटल लेजर तकनीक सॉफ्ट और हार्ड टिश्यू प्रोसीजर्स के लिए प्रकाश की केंद्रित किरणों का उपयोग करती है। गम ट्रीटमेंट, कैविटी प्रिपरेशन, और व्हाइटनिंग प्रक्रियाओं में इसका व्यापक उपयोग होता है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>न्यूनतम दर्द और असुविधा</li>
+                            <li>कम ब्लीडिंग और सूजन</li>
+                            <li>तेज़ हीलिंग प्रोसेस</li>
+                            <li>बैक्टीरिया का स्टेरिलाइज़ेशन</li>
+                            <li>एनेस्थीसिया की कम आवश्यकता</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [डेंटल लेजर उपकरण का चित्र]
+                    </div>
+                    <p class="image-caption">डेंटल लेजर सिस्टम</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card 7: Teledentistry -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">7. टेली-डेंटिस्ट्री और रिमोट कंसल्टेशन</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>टेली-डेंटिस्ट्री डिजिटल कम्युनिकेशन टेक्नोलॉजी के माध्यम से रिमोट डेंटल केयर प्रदान करने की सुविधा है। वीडियो कॉन्फ्रेंसिंग, डिजिटल इमेजिंग, और क्लाउड-बेस्ड प्लेटफॉर्म का उपयोग करके मरीज़ों को घर बैठे सलाह मिल सकती है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>ग्रामीण क्षेत्रों में बेहतर पहुंच</li>
+                            <li>समय और यात्रा खर्च की बचत</li>
+                            <li>इमरजेंसी कंसल्टेशन की सुविधा</li>
+                            <li>फॉलो-अप केयर में सुधार</li>
+                            <li>स्पेशलिस्ट की राय आसानी से मिलना</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [टेली-डेंटिस्ट्री प्लेटफॉर्म का चित्र]
+                    </div>
+                    <p class="image-caption">टेली-डेंटिस्ट्री सेटअप</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits-section">
+            <h2 class="benefits-title">डिजिटल स्वास्थ्य के मुख्य लाभ</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">🎯</div>
+                        <h3 class="benefit-title">बेहतर निदान क्षमता</h3>
+                    </div>
+                    <p class="benefit-text">
+                        डिजिटल इमेजिंग और AI तकनीकों से निदान की सटीकता में 90% तक वृद्धि हुई है। प्रारंभिक अवस्था में बीमारियों का पता लगाने से उपचार अधिक प्रभावी होता है।
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">⏱️</div>
+                        <h3 class="benefit-title">समय की बचत</h3>
+                    </div>
+                    <p class="benefit-text">
+                        डिजिटल टेक्नोलॉजी से ट्रीटमेंट टाइम में 70% तक की कमी आई है। सिंगल विज़िट में पूरा उपचार संभव है, जिससे मरीज़ों को कम बार आना पड़ता है।
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">😊</div>
+                        <h3 class="benefit-title">मरीज़ों का बेहतर अनुभव</h3>
+                    </div>
+                    <p class="benefit-text">
+                        कम दर्द, कम समय, और बेहतर परिणामों से मरीज़ों की संतुष्टि में महत्वपूर्ण वृद्धि हुई है। डिजिटल टूल्स से ट्रीटमेंट प्रोसेस अधिक आरामदायक हो गया है।
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">💾</div>
+                        <h3 class="benefit-title">बेहतर डेटा मैनेजमेंट</h3>
+                    </div>
+                    <p class="benefit-text">
+                        डिजिटल रिकॉर्ड्स की सुरक्षित स्टोरेज, आसान एक्सेस, और इंस्टेंट शेयरिंग से क्लिनिकल वर्कफ्लो में सुधार हुआ है। पेपरलेस ऑफिस की दिशा में प्रगति।
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">🌱</div>
+                        <h3 class="benefit-title">पर्यावरण अनुकूलता</h3>
+                    </div>
+                    <p class="benefit-text">
+                        डिजिटल प्रोसेसेस से केमिकल्स का उपयोग कम हुआ है। पेपर और फिल्म की आवश्यकता नहीं, जिससे पर्यावरण संरक्षण में योगदान मिलता है।
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">📈</div>
+                        <h3 class="benefit-title">कॉस्ट इफेक्टिवनेस</h3>
+                    </div>
+                    <p class="benefit-text">
+                        लंबे समय में डिजिटल तकनीक अधिक किफायती साबित होती है। कम मैटेरियल कॉस्ट, कम रीट्रीटमेंट, और बेहतर आउटकम से समग्र खर्च में कमी।
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <h2 class="stats-title">पारंपरिक बनाम डिजिटल डेंटिस्ट्री</h2>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3 class="stat-number stat-yellow">70%</h3>
+                    <p class="stat-label">कम समय</p>
+                    <p style="font-size: 12pt; opacity: 0.9; margin: 5px 0;">प्रस्तुति दिनांक: [दिनांक]</p>
+                    <p style="font-size: 10pt; opacity: 0.8; margin: 0;">© 2024 - सभी अधिकार सुरक्षित</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.3); text-align: center;">
+                <p style="font-size: 11pt; opacity: 0.8; margin: 0;">
+                    डिजिटल इनोवेशन • बेहतर स्वास्थ्य • उज्ज्वल भविष्य
+                </p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>-size: 12pt; opacity: 0.8;">ट्रीटमेंट में लगने वाला समय</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number stat-green">90%</h3>
+                    <p class="stat-label">अधिक सटीकता</p>
+                    <p style="font-size: 12pt; opacity: 0.8;">निदान और उपचार में</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number stat-blue">50%</h3>
+                    <p class="stat-label">कम दर्द</p>
+                    <p style="font-size: 12pt; opacity: 0.8;">मरीज़ों द्वारा रिपोर्ट किया गया</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: center;">
+                <div style="display: inline-block; background: rgba(255,255,255,0.1); padding: 20px 40px; border-radius: 15px; margin: 0 20px;">
+                    <h4 style="color: #fbbf24; font-size: 18pt; margin-bottom: 10px;">95%</h4>
+                    <p style="font-size: 14pt;">मरीज़ों की संतुष्टि दर</p>
+                </div>
+                <div style="display: inline-block; background: rgba(255,255,255,0.1); padding: 20px 40px; border-radius: 15px; margin: 0 20px;">
+                    <h4 style="color: #34d399; font-size: 18pt; margin-bottom: 10px;">80%</h4>
+                    <p style="font-size: 14pt;">कम रेडिएशन एक्सपोज़र</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Timeline Section -->
+        <div class="timeline-section">
+            <h2 class="timeline-title">डिजिटल डेंटिस्ट्री का भविष्य</h2>
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-content-left">
+                            <div class="timeline-box">
+                                <h4 class="timeline-year">2024-2025</h4>
+                                <p class="timeline-description">
+                                    AI-पावर्ड रोबोटिक डेंटल सर्जरी का विकास। न्यूरो-गाइडेड इम्प्लांट प्लेसमेंट और ऑटोमेटेड ऑर्थोडॉन्टिक ट्रीटमेंट प्लानिंग की शुरुआत।
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-right">
+                            <div class="timeline-image">
+                                [रोबोटिक डेंटल सर्जरी का चित्र]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content-left">
+                            <div class="timeline-image">
+                                [AR/VR डेंटल ट्रेनिंग का चित्र]
+                            </div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-right">
+                            <div class="timeline-box">
+                                <h4 class="timeline-year">2025-2027</h4>
+                                <p class="timeline-description">
+                                    Augmented Reality (AR) और Virtual Reality (VR) का डेंटल एजुकेशन और पेशेंट कंसल्टेशन में एकीकरण। 3D होलोग्राफिक डिस्प्ले के साथ ट्रीटमेंट प्रीव्यू।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content-left">
+                            <div class="timeline-box">
+                                <h4 class="timeline-year">2027-2030</h4>
+                                <p class="timeline-description">
+                                    नैनो-रोबोटिक्स का डेंटल केयर में प्रवेश। माइक्रोस्कोपिक रोबोट्स द्वारा कैरीज़ रिमूवल और टूथ रिपेयर। जेनेटिक थेरेपी आधारित रीजेनेरेटिव डेंटिस्ट्री।
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-right">
+                            <div class="timeline-image">
+                                [नैनो-रोबोटिक्स का चित्र]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content-left">
+                            <div class="timeline-image">
+                                [बायो-प्रिंटिंग का चित्र]
+                            </div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-right">
+                            <div class="timeline-box">
+                                <h4 class="timeline-year">2030+</h4>
+                                <p class="timeline-description">
+                                    3D बायो-प्रिंटिंग द्वारा कम्पलीट टूथ रिप्लेसमेंट। स्टेम सेल थेरेपी से प्राकृतिक दांतों का पुनर्जनन। AI-ड्रिवन प्रिडिक्टिव हेल्थकेयर सिस्टम।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Break -->
+        <div class="page-break"></div>
+
+        <!-- Additional Technology Cards -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">8. डिजिटल ऑर्थोडॉन्टिक्स</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>क्लियर एलाइनर्स, डिजिटल ट्रीटमेंट प्लानिंग, और 3D प्रिंटेड रिटेनर्स के साथ ऑर्थोडॉन्टिक उपचार अधिक सटीक और आरामदायक हो गया है। कम्प्यूटर सिमुलेशन से पहले से ही परिणाम देखे जा सकते हैं।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>पारदर्शी और हटाने योग्य एलाइनर्स</li>
+                            <li>कम ऑफिस विज़िट्स की आवश्यकता</li>
+                            <li>बेहतर ओरल हाइजीन</li>
+                            <li>प्रिडिक्टेबल रिज़ल्ट्स</li>
+                            <li>कम असुविधा और दर्द</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [क्लियर एलाइनर्स का चित्र]
+                    </div>
+                    <p class="image-caption">डिजिटल ऑर्थोडॉन्टिक ट्रीटमेंट</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">9. स्मार्ट टूथब्रश और IoT डिवाइसेस</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>Internet of Things (IoT) तकनीक से जुड़े स्मार्ट टूथब्रश, प्रेशर सेंसर्स, और मोबाइल एप्स के माध्यम से ओरल हाइजीन की निरंतर मॉनिटरिंग की जा सकती है। रियल-टाइम फीडबैक से ब्रशिंग तकनीक में सुधार होता है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>ब्रशिंग हैबिट्स की ट्रैकिंग</li>
+                            <li>रियल-टाइम गाइडेंस और फीडबैक</li>
+                            <li>प्लाक रिमूवल की एफिशिएंसी</li>
+                            <li>डेंटिस्ट के साथ डेटा शेयरिंग</li>
+                            <li>पर्सनलाइज़्ड केयर रेकमेंडेशन</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [स्मार्ट टूथब्रश का चित्र]
+                    </div>
+                    <p class="image-caption">स्मार्ट ओरल केयर डिवाइसेस</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">10. डिजिटल पेरियोडॉन्टल एसेसमेंट</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>फ्लोरिडा प्रोब, डिजिटल पॉकेट डेप्थ मेज़रमेंट, और कंप्यूटराइज़्ड पेरियोडॉन्टल चार्टिंग से गम डिज़ीज़ का सटीक आकलन किया जा सकता है। ऑटोमेटेड स्कोरिंग सिस्टम से ट्रीटमेंट प्लानिंग आसान हो जाती है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य लाभ:</h4>
+                        <ul>
+                            <li>कंसिस्टेंट और रिपीटेबल मेज़रमेंट</li>
+                            <li>ऑटोमेटेड चार्ट जेनेरेशन</li>
+                            <li>प्रोग्रेस ट्रैकिंग और मॉनिटरिंग</li>
+                            <li>पेशेंट एजुकेशन टूल्स</li>
+                            <li>इंश्योरेंस डॉक्यूमेंटेशन</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [फ्लोरिडा प्रोब का चित्र]
+                    </div>
+                    <p class="image-caption">डिजिटल पेरियोडॉन्टल प्रोबिंग</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenges Section -->
+        <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 40px; border-radius: 25px; margin: 40px;">
+            <h2 class="section-header" style="color: #92400e; border-color: #d97706;">चुनौतियां और सीमाएं</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 30px;">
+                <div style="background: white; padding: 25px; border-radius: 15px; border-left: 5px solid #d97706;">
+                    <h4 style="color: #92400e; font-size: 16pt; margin-bottom: 15px;">आर्थिक चुनौतियां</h4>
+                    <ul style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                        <li>उच्च प्रारंभिक निवेश लागत</li>
+                        <li>नियमित अपग्रेड की आवश्यकता</li>
+                        <li>तकनीकी रखरखाव की लागत</li>
+                        <li>ट्रेनिंग और सर्टिफिकेशन कॉस्ट</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px; border-left: 5px solid #d97706;">
+                    <h4 style="color: #92400e; font-size: 16pt; margin-bottom: 15px;">तकनीकी सीमाएं</h4>
+                    <ul style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                        <li>डिजिटल डिवाइड की समस्या</li>
+                        <li>साइबर सिक्योरिटी के खतरे</li>
+                        <li>डेटा प्राइवेसी चिंताएं</li>
+                        <li>तकनीकी विफलता का जोखिम</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px; border-left: 5px solid #d97706;">
+                    <h4 style="color: #92400e; font-size: 16pt; margin-bottom: 15px;">शिक्षा और प्रशिक्षण</h4>
+                    <ul style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                        <li>निरंतर अपडेट की आवश्यकता</li>
+                        <li>जेनेरेशनल गैप की समस्या</li>
+                        <li>स्टैंडर्डाइज़ेशन की कमी</li>
+                        <li>क्वालिटी एश्योरेंस इश्यूज़</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px; border-left: 5px solid #d97706;">
+                    <h4 style="color: #92400e; font-size: 16pt; margin-bottom: 15px;">रेग्युलेटरी मुद्दे</h4>
+                    <ul style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                        <li>अप्रूवल प्रोसेस में देरी</li>
+                        <li>इंटरऑपेरेबिलिटी स्टैंडर्ड्स</li>
+                        <li>लीगल और एथिकल कंप्लायंस</li>
+                        <li>इंश्योरेंस कवरेज इश्यूज़</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Strategy Section -->
+        <div class="section" style="background: linear-gradient(135deg, #ecfccb 0%, #d9f99d 100%); padding: 40px; border-radius: 25px; margin: 40px;">
+            <h2 class="section-header" style="color: #365314; border-color: #65a30d;">कार्यान्वयन रणनीति</h2>
+            
+            <div style="margin-top: 30px;">
+                <div style="display: flex; gap: 30px; margin-bottom: 30px;">
+                    <div style="flex: 1; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h4 style="color: #365314; font-size: 16pt; margin-bottom: 15px; font-weight: 600;">चरणबद्ध विकास</h4>
+                        <p style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                            प्राथमिकता के आधार पर तकनीकों का चरणबद्ध कार्यान्वयन। पहले बेसिक डिजिटल टूल्स फिर एडवांस्ड AI सिस्टम्स। कॉस्ट-बेनिफिट एनालिसिस के साथ निवेश योजना।
+                        </p>
+                    </div>
+                    
+                    <div style="flex: 1; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h4 style="color: #365314; font-size: 16pt; margin-bottom: 15px; font-weight: 600;">स्टाफ ट्रेनिंग</h4>
+                        <p style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                            व्यापक प्रशिक्षण कार्यक्रम और सर्टिफिकेशन कोर्सेस। हैंड्स-ऑन वर्कशॉप्स और ऑनलाइन लर्निंग प्लेटफॉर्म। कंटिन्यूइंग एजुकेशन प्रोग्राम्स।
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h4 style="color: #365314; font-size: 16pt; margin-bottom: 15px; font-weight: 600;">पेशेंट एजुकेशन</h4>
+                        <p style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                            मरीज़ों को डिजिटल तकनीकों के फायदों की जानकारी देना। डेमो सेशन्स और एजुकेशनल मैटेरियल्स। ट्रस्ट बिल्डिंग और कंसर्न एड्रेसिंग।
+                        </p>
+                    </div>
+                    
+                    <div style="flex: 1; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h4 style="color: #365314; font-size: 16pt; margin-bottom: 15px; font-weight: 600;">पार्टनरशिप</h4>
+                        <p style="font-size: 12pt; line-height: 1.6; color: #374151;">
+                            टेक्नोलॉजी वेंडर्स के साथ स्ट्रैटेजिक पार्टनरशिप। एकेडेमिक इंस्टिट्यूशन्स के साथ कोलैबोरेशन। गवर्नमेंट इनिशिएटिव्स में भागीदारी।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Research and Innovation Section -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">11. रिसर्च एवं इनोवेशन ट्रेंड्स</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>डेंटल रिसर्च में आर्टिफिशियल इंटेलिजेंस, मशीन लर्निंग, और बिग डेटा एनालिटिक्स का व्यापक उपयोग हो रहा है। क्लिनिकल ट्रायल्स, ड्रग डिस्कवरी, और ट्रीटमेंट आउटकम प्रिडिक्शन में नई संभावनाएं खुल रही हैं।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मुख्य क्षेत्र:</h4>
+                        <ul>
+                            <li>पर्सनलाइज़्ड मेडिसिन और प्रिसिज़न डेंटिस्ट्री</li>
+                            <li>टिश्यू इंजीनियरिंग और रिजेनेरेटिव थेरेपी</li>
+                            <li>नैनो-मैटेरियल्स और बायो-कंपैटिबल इम्प्लांट्स</li>
+                            <li>फार्माकोजेनेटिक्स आधारित ड्रग थेरेपी</li>
+                            <li>प्रिडिक्टिव मॉडलिंग और रिस्क एसेसमेंट</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [रिसर्च लैब का चित्र]
+                    </div>
+                    <p class="image-caption">डेंटल रिसर्च इनोवेशन</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">12. साइबर सिक्योरिटी और डेटा प्रोटेक्शन</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>डिजिटल हेल्थ रिकॉर्ड्स की सुरक्षा के लिए एंड-टू-एंड एन्क्रिप्शन, ब्लॉकचेन टेक्नोलॉजी, और मल्टी-फैक्टर ऑथेंटिकेशन का उपयोग। HIPAA कंप्लायंस और GDPR रेग्युलेशन्स के अनुसार डेटा हैंडलिंग।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>सिक्योरिटी फीचर्स:</h4>
+                        <ul>
+                            <li>256-बिट AES एन्क्रिप्शन प्रोटोकॉल</li>
+                            <li>बायोमेट्रिक ऑथेंटिकेशन सिस्टम</li>
+                            <li>ऑटोमेटेड बैकअप और डिज़ास्टर रिकवरी</li>
+                            <li>एक्सेस कंट्रोल और ऑडिट ट्रेल्स</li>
+                            <li>रियल-टाइम थ्रेट डिटेक्शन</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [साइबर सिक्योरिटी का चित्र]
+                    </div>
+                    <p class="image-caption">डेंटल डेटा प्रोटेक्शन</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">13. क्लाउड-बेस्ड प्रैक्टिस मैनेजमेंट</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>क्लाउड टेक्नोलॉजी के माध्यम से एपॉइंटमेंट शेड्यूलिंग, पेशेंट रिकॉर्ड्स, बिलिंग, और इन्वेंटरी मैनेजमेंट को एकीकृत प्लेटफॉर्म पर प्रबंधित किया जा सकता है। मोबाइल एक्सेसिबिलिटी और रियल-टाइम सिंक्रोनाइज़ेशन।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>मैनेजमेंट फीचर्स:</h4>
+                        <ul>
+                            <li>ऑटोमेटेड एपॉइंटमेंट रिमाइंडर्स</li>
+                            <li>इंटीग्रेटेड पेमेंट प्रोसेसिंग</li>
+                            <li>टेलीहेल्थ कंसल्टेशन टूल्स</li>
+                            <li>परफॉर्मेंस एनालिटिक्स डैशबोर्ड</li>
+                            <li>मल्टी-लोकेशन प्रैक्टिस सपोर्ट</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [क्लाउड मैनेजमेंट सिस्टम का चित्र]
+                    </div>
+                    <p class="image-caption">क्लाउड-बेस्ड प्रैक्टिस सॉल्यूशन</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost-Benefit Analysis Section -->
+        <div class="section" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 40px; border-radius: 25px; margin: 40px;">
+            <h2 class="section-header" style="color: #0c4a6e; border-color: #0284c7;">लागत-लाभ विश्लेषण</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 30px;">
+                <!-- Cost Analysis -->
+                <div style="background: white; padding: 30px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #dc2626;">
+                    <h3 style="color: #dc2626; font-size: 18pt; margin-bottom: 20px; text-align: center;">प्रारंभिक निवेश</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #374151; font-size: 14pt; margin-bottom: 10px;">हार्डवेयर लागत:</h4>
+                        <ul style="font-size: 12pt; line-height: 1.6; color: #6b7280;">
+                            <li>डिजिटल X-रे सिस्टम: ₹15-25 लाख</li>
+                            <li>CBCT स्कैनर: ₹80-150 लाख</li>
+                            <li>CAD/CAM सिस्टम: ₹60-120 लाख</li>
+                            <li>इंट्राओरल स्कैनर: ₹25-40 लाख</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: #374151; font-size: 14pt; margin-bottom: 10px;">सॉफ्टवेयर और ट्रेनिंग:</h4>
+                        <ul style="font-size: 12pt; line-height: 1.6; color: #6b7280;">
+                            <li>सॉफ्टवेयर लाइसेंस: ₹5-15 लाख/वर्ष</li>
+                            <li>स्टाफ ट्रेनिंग: ₹2-5 लाख</li>
+                            <li>मेंटेनेंस: ₹10-20 लाख/वर्ष</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Benefit Analysis -->
+                <div style="background: white; padding: 30px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #059669;">
+                    <h3 style="color: #059669; font-size: 18pt; margin-bottom: 20px; text-align: center;">रिटर्न ऑन इन्वेस्टमेंट</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #374151; font-size: 14pt; margin-bottom: 10px;">डायरेक्ट बेनिफिट्स:</h4>
+                        <ul style="font-size: 12pt; line-height: 1.6; color: #6b7280;">
+                            <li>ट्रीटमेंट एफिशिएंसी: +300%</li>
+                            <li>पेशेंट थ्रूपुट: +150%</li>
+                            <li>रीवर्क रेडक्शन: -80%</li>
+                            <li>मैटेरियल वेस्ट: -60%</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: #374151; font-size: 14pt; margin-bottom: 10px;">इनडायरेक्ट बेनिफिट्स:</h4>
+                        <ul style="font-size: 12pt; line-height: 1.6; color: #6b7280;">
+                            <li>पेशेंट सैटिस्फैक्शन: +95%</li>
+                            <li>रेफरल रेट: +200%</li>
+                            <li>ब्रांड वैल्यू इंक्रीज़</li>
+                            <li>कॉम्पिटिटिव एडवांटेज</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ROI Timeline -->
+            <div style="background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 30px; border-radius: 18px; margin-top: 30px;">
+                <h3 style="text-align: center; font-size: 18pt; margin-bottom: 25px;">ROI टाइमलाइन</h3>
+                <div style="display: flex; justify-content: space-around; text-align: center;">
+                    <div>
+                        <h4 style="color: #fbbf24; font-size: 24pt; margin: 0;">12-18</h4>
+                        <p style="font-size: 12pt; margin: 5px 0;">महीने</p>
+                        <p style="font-size: 10pt; opacity: 0.8;">ब्रेकईवन पॉइंट</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #34d399; font-size: 24pt; margin: 0;">24-36</h4>
+                        <p style="font-size: 12pt; margin: 5px 0;">महीने</p>
+                        <p style="font-size: 10pt; opacity: 0.8;">फुल ROI रियलाइज़ेशन</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #60a5fa; font-size: 24pt; margin: 0;">200-400%</h4>
+                        <p style="font-size: 12pt; margin: 5px 0;">ROI</p>
+                        <p style="font-size: 10pt; opacity: 0.8;">5 साल में</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Perspective Section -->
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">14. ग्लोबल पर्सपेक्टिव: इंटरनेशनल ट्रेंड्स</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>विश्वभर में डिजिटल डेंटिस्ट्री का तेज़ी से विकास हो रहा है। यूरोप और उत्तरी अमेरिका में 85% से अधिक डेंटल प्रैक्टिसेस डिजिटल हो चुकी हैं। एशिया-पैसिफिक रीजन में 300% की वार्षिक वृद्धि दर दर्ज की गई है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>इंटरनेशनल डेवलपमेंट्स:</h4>
+                        <ul>
+                            <li>यूरोप: AI-ड्रिवन डायग्नोसिस में अग्रणी</li>
+                            <li>अमेरिका: टेलीडेंटिस्ट्री में इनोवेशन</li>
+                            <li>जापान: रोबोटिक डेंटल सर्जरी</li>
+                            <li>सिंगापुर: फुली डिजिटल डेंटल हॉस्पिटल्स</li>
+                            <li>इज़राइल: 3D बायो-प्रिंटिंग रिसर्च</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [वर्ल्ड मैप विथ डिजिटल ट्रेंड्स]
+                    </div>
+                    <p class="image-caption">ग्लोबल डिजिटल डेंटिस्ट्री ट्रेंड्स</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-header">
+                <h3 class="tech-title">15. भारतीय संदर्भ में डिजिटल डेंटिस्ट्री</h3>
+            </div>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <div class="tech-description">
+                        <h4>विवरण:</h4>
+                        <p>भारत में डिजिटल डेंटिस्ट्री का तेज़ी से विकास हो रहा है। 'डिजिटल इंडिया' पहल के तहत टेलीमेडिसिन और ई-हेल्थ सर्विसेस को बढ़ावा मिल रहा है। ग्रामीण क्षेत्रों में मोबाइल डेंटल यूनिट्स और टेलीकंसल्टेशन से स्वास्थ्य सेवाओं की पहुंच बढ़ रही है।</p>
+                    </div>
+                    
+                    <div class="benefits-box">
+                        <h4>भारतीय इनिशिएटिव्स:</h4>
+                        <ul>
+                            <li>आयुष्मान भारत डिजिटल मिशन</li>
+                            <li>नेशनल डिजिटल हेल्थ ब्लूप्रिंट</li>
+                            <li>टेलीमेडिसिन प्रैक्टिस गाइडलाइन्स</li>
+                            <li>डेंटल काउंसिल ऑफ इंडिया की पॉलिसीज़</li>
+                            <li>स्टार्टअप इंडिया हेल्थटेक इनिशिएटिव</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-image">
+                    <div class="small-image-placeholder">
+                        [इंडिया डिजिटल हेल्थ मैप]
+                    </div>
+                    <p class="image-caption">भारत में डिजिटल हेल्थ विकास</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion Section -->
+        <div class="section" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 50px 40px; border-radius: 25px; margin: 40px;">
+            <h2 class="section-header" style="color: #3730a3; border-color: #6366f1;">निष्कर्ष</h2>
+            
+            <div style="margin-top: 30px; background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <p style="font-size: 14pt; line-height: 1.8; text-align: justify; color: #374151; margin-bottom: 25px;">
+                    डिजिटल स्वास्थ्य तकनीक ने दंत चिकित्सा क्षेत्र में एक नई क्रांति लाई है। पारंपरिक उपचार पद्धतियों से लेकर अत्याधुनिक AI-आधारित समाधानों तक का यह सफर न केवल मरीज़ों के लिए बेहतर परिणाम लेकर आया है, बल्कि डेंटल प्रोफेशनल्स के लिए भी नई संभावनाओं के द्वार खोले हैं।
+                </p>
+                
+                <p style="font-size: 14pt; line-height: 1.8; text-align: justify; color: #374151; margin-bottom: 25px;">
+                    सटीकता, गति, और रोगी सुरक्षा के मामले में डिजिटल तकनीकों के फायदे स्पष्ट हैं। हालांकि प्रारंभिक निवेश चुनौतीपूर्ण हो सकता है, लेकिन दीर्घकालिक लाभ और ROI इस निवेश को सार्थक बनाते हैं। भविष्य में नैनो-टेक्नोलॉजी, बायो-प्रिंटिंग, और रिजेनेरेटिव मेडिसिन के एकीकरण से डेंटल केयर और भी उन्नत होगी।
+                </p>
+                
+                <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); padding: 25px; border-radius: 15px; color: white; text-align: center;">
+                    <h3 style="font-size: 18pt; margin-bottom: 15px; font-weight: 700;">भविष्य का दृष्टिकोण</h3>
+                    <p style="font-size: 13pt; line-height: 1.6; margin: 0;">
+                        डिजिटल डेंटिस्ट्री केवल एक तकनीकी उपग्रेड नहीं है, बल्कि यह स्वास्थ्य सेवा के भविष्य का आधार है। 
+                        निरंतर अनुसंधान, शिक्षा, और नवाचार के साथ हम एक ऐसे युग की ओर बढ़ रहे हैं जहाँ 
+                        दंत चिकित्सा अधिक सटीक, प्रभावी, और सुलभ होगी।
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- References Section -->
+        <div class="section" style="background: #f8fafc; padding: 40px; border-radius: 20px; margin: 40px; border-left: 5px solid #6366f1;">
+            <h2 style="color: #3730a3; font-size: 20pt; margin-bottom: 25px; font-weight: 600;">संदर्भ सूची</h2>
+            
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <ol style="font-size: 11pt; line-height: 1.8; color: #374151; padding-left: 20px;">
+                    <li>Digital Dentistry: Current State and Future Perspectives. Journal of Clinical Medicine, 2023.</li>
+                    <li>Artificial Intelligence in Dental Practice: A Comprehensive Review. Dental Research Journal, 2023.</li>
+                    <li>CAD/CAM Technology in Restorative Dentistry: Evidence-Based Review. International Journal of Prosthodontics, 2022.</li>
+                    <li>Teledentistry: A Systematic Review of Clinical Outcomes. Journal of Telemedicine and Telecare, 2023.</li>
+                    <li>Digital Radiography vs Conventional Radiography: Comparative Analysis. Oral Radiology, 2022.</li>
+                    <li>3D Printing in Dentistry: Applications and Future Prospects. Additive Manufacturing, 2023.</li>
+                    <li>Laser Dentistry: Clinical Applications and Patient Outcomes. Lasers in Medical Science, 2022.</li>
+                    <li>IoT and Smart Devices in Oral Healthcare. IEEE Access, 2023.</li>
+                    <li>Digital Health in India: Policy Framework and Implementation. Health Policy and Technology, 2023.</li>
+                    <li>Economic Impact of Digital Dentistry: Cost-Benefit Analysis. Journal of Dental Economics, 2022.</li>
+                </ol>
+                
+                <div style="margin-top: 25px; padding: 20px; background: #f1f5f9; border-radius: 10px; border-left: 4px solid #0284c7;">
+                    <p style="font-size: 10pt; color: #475569; margin: 0; font-style: italic;">
+                        नोट: यह दस्तावेज़ शैक्षणिक उद्देश्यों के लिए तैयार किया गया है। क्लिनिकल निर्णयों के लिए 
+                        हमेशा नवीनतम रिसर्च और प्रोफेशनल गाइडलाइन्स का संदर्भ लें।
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div style="display: flex; justify-content: space-between; align-items: center; max-width: 800px; margin: 0 auto;">
+                <div>
+                    <h3 style="font-size: 16pt; margin-bottom: 8px;">डेंटल सेवाएं और डिजिटल स्वास्थ्य</h3>
+                    <p style="font-size: 12pt; opacity: 0.9; margin: 0;">आधुनिक दंत चिकित्सा का भविष्य</p>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font
